@@ -10,9 +10,9 @@ from check_archive import check, timestamp
 STATUS = Path('data/collection_status.json')
 
 
-def collection_due(status, event, now=None):
+def collection_due(status, event, now=None, respect_interval=False):
     now = now or datetime.now(timezone.utc)
-    if event != 'schedule':
+    if event != 'schedule' and not respect_interval:
         return True, 'Manual or external trigger requests collection'
     try:
         completed = timestamp(status['last_successful_collection_at_utc'])
@@ -54,7 +54,8 @@ if __name__ == '__main__':
     if args.action == 'record-success':
         print(json.dumps(record_success(), indent=2))
     else:
-        due, reason = collection_due(read_status(STATUS), os.environ.get('GITHUB_EVENT_NAME', 'manual'))
+        due, reason = collection_due(read_status(STATUS), os.environ.get('GITHUB_EVENT_NAME', 'manual'),
+                                     respect_interval=os.environ.get('RESPECT_COLLECTION_INTERVAL', '').lower() == 'true')
         print(reason)
         if os.environ.get('GITHUB_OUTPUT'):
             with open(os.environ['GITHUB_OUTPUT'], 'a') as handle:

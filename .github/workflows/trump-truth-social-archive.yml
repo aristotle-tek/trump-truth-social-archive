@@ -2,6 +2,11 @@ name: trump-truth-social-archive (no S3)
 
 on:
   workflow_dispatch:
+    inputs:
+      respect_interval:
+        description: 'External scheduler: skip collection if the heartbeat is less than three hours old'
+        type: boolean
+        default: false
   schedule:
     - cron: '17 * * * *'  # Hourly opportunity; collect when heartbeat is >=3 hours old.
 
@@ -29,6 +34,8 @@ jobs:
 
       - name: Decide whether collection is due
         id: due
+        env:
+          RESPECT_COLLECTION_INTERVAL: ${{ inputs.respect_interval }}
         run: python collection_health.py due
 
       - name: Install deps

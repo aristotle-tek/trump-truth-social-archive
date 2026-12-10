@@ -1,0 +1,21 @@
+{
+  "method": "POST",
+  "url": "https://api.github.com/repos/aristotle-tek/trump-truth-social-archive/actions/workflows/trump-truth-social-archive.yml/dispatches",
+  "headers": {
+    "Accept": "application/vnd.github+json",
+    "Authorization": "Bearer REPLACE_WITH_REPOSITORY_SCOPED_ACTIONS_WRITE_TOKEN",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "ref": "main",
+    "inputs": {
+      "respect_interval": true
+    }
+  },
+  "schedule": "Once per hour at minute 41 UTC",
+  "note": "Setup template only; not an active external scheduler. Store the real token only in the scheduler secret/header settings, never in Git.",
+  "expected_http_statuses": [
+    200,
+    204
+  ]
+}

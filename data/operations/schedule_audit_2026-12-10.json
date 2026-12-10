@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-10",
+  "finding": "The November hourly GitHub schedule did not prevent day-long trigger gaps. All observed runs succeeded. Green runs do not establish regular delivery.",
+  "runs_checked": 52,
+  "conclusions": {
+    "success": 52
+  },
+  "gaps_over_24_hours": [
+    {
+      "start_utc": "2026-12-02T04:26:33+00:00",
+      "end_utc": "2026-12-03T04:59:15+00:00",
+      "hours": 24.55
+    },
+    {
+      "start_utc": "2026-12-03T04:59:15+00:00",
+      "end_utc": "2026-12-04T05:55:39+00:00",
+      "hours": 24.94
+    }
+  ],
+  "cnn_comparison": {
+    "archive_records": 43382,
+    "cnn_records": 38367,
+    "cnn_ids_missing_from_archive": 0,
+    "note": "No missing IDs detected against the CNN snapshot checked today. This does not exclude deleted-between-polls posts or shared source gaps."
+  },
+  "decision": "Use an independent HTTP scheduler to invoke the existing workflow hourly with respect_interval=true. Retain GitHub cron as fallback. No second collector, server, or code-write token is needed. External service activation requires a scheduler account and a narrowly scoped GitHub Actions-write credential.",
+  "external_scheduler_active": false
+}

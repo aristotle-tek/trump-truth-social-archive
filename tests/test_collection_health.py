@@ -17,6 +17,7 @@ class CollectionHealthTests(unittest.TestCase):
             status = {'last_successful_collection_at_utc': (now-timedelta(hours=hours)).isoformat()}
             self.assertEqual(collection_health.collection_due(status, 'schedule', now)[0], expected)
             self.assertTrue(collection_health.collection_due(status, 'workflow_dispatch', now)[0])
+            self.assertEqual(collection_health.collection_due(status, 'workflow_dispatch', now, respect_interval=True)[0], expected)
         for broken in ({}, [], {'last_successful_collection_at_utc':'bad'}):
             self.assertTrue(collection_health.collection_due(broken, 'schedule', now)[0])
 
