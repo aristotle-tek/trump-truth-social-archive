@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_successful_collection_at_utc": "2026-12-11T22:41:40.151673+00:00",
-  "workflow_run_url": "https://github.com/aristotle-tek/trump-truth-social-archive/actions/runs/48891257418",
+  "last_successful_collection_at_utc": "2026-12-12T02:41:37.620838+00:00",
+  "workflow_run_url": "https://github.com/aristotle-tek/trump-truth-social-archive/actions/runs/48920665015",
   "archive_validation": {
     "status": "passed",
     "unique_posts": 43395,
