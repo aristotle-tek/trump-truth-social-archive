@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "last_successful_collection_at_utc": "2026-12-24T09:41:30.835081+00:00",
-  "workflow_run_url": "https://github.com/aristotle-tek/trump-truth-social-archive/actions/runs/51557820687",
+  "last_successful_collection_at_utc": "2026-12-24T13:41:32.253973+00:00",
+  "workflow_run_url": "https://github.com/aristotle-tek/trump-truth-social-archive/actions/runs/51596890419",
   "archive_validation": {
     "status": "passed",
-    "unique_posts": 43533,
+    "unique_posts": 43534,
     "recovery_snapshot_ids_retained": 42358,
-    "additional_ids_since_recovery": 1175,
-    "newest_post_utc": "2026-12-24T01:19:09.201000+00:00",
+    "additional_ids_since_recovery": 1176,
+    "newest_post_utc": "2026-12-24T12:04:17.523000+00:00",
     "oldest_post_utc": "2022-02-14T15:54:32.528000+00:00",
-    "archive_sha256": "bea03dfb2cded11a6fa73119f77fba25defb5a0863d972385f52d60750b0d039"
+    "archive_sha256": "18bb7d05f7c3100a2b0972c0c6246be1ab050b7a6396cd91739a8b24f8bee2c1"
   },
   "meaning": "A live fetch completed and the archive passed validation. The heartbeat is published with the archive; post creation time is not collection time."
 }
